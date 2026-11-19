@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<project
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+	xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>de.umr.jepc.v2</groupId>
+		<artifactId>jepc-parent</artifactId>
+		<version>${revision}</version>
+	</parent>
+
+	<groupId>de.umr.jepc.v2.bridges</groupId>
+	<artifactId>jepc-native-bridge</artifactId>
+
+	<name>JEPC - Native bridge implementation</name>
+
+	<dependencies>
+		<dependency>
+			<groupId>de.umr.jepc.v2</groupId>
+			<artifactId>jepc-api</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>dk.brics.automaton</groupId>
+			<artifactId>automaton</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>de.umr.jepc.v2.provider</groupId>
+			<artifactId>jepc-default-provider</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+</project>

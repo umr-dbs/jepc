@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>de.umr.jepc.v2</groupId>
+	<artifactId>jepc-parent</artifactId>
+	<version>${revision}</version>
+	<packaging>pom</packaging>
+
+	<name>Java Event Processing Connectivity 2.0</name>
+	<description />
+
+	<modules>
+		<module>jepc-addons</module>
+		<module>jepc-api</module>
+		<module>jepc-default-provider</module>
+		<module>jepc-native-bridge</module>
+	</modules>
+
+	<properties>
+		<revision>2.5.1</revision>
+		<jdk.version>10</jdk.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+		<maven.compiler.version>3.8.1</maven.compiler.version>
+		<maven.flatten.version>1.1.0</maven.flatten.version>
+
+		<log4j.version>2.17.2</log4j.version>
+		<junit.version>4.13.2</junit.version>
+		<metainf-services.version>1.8</metainf-services.version>
+
+		<eventcommons.version>0.2.0</eventcommons.version>
+		<queryengine.version>0.8.0-prealpha</queryengine.version>
+
+		<automaton.version>1.11-8</automaton.version>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</repository>
+	</repositories>
+
+	<distributionManagement>
+		<repository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</repository>
+		<snapshotRepository>
+			<id>umr-gitlab-cep-artifacts</id>
+			<url>https://gitlab.uni-marburg.de/api/v4/projects/1399/packages/maven</url>
+		</snapshotRepository>
+	</distributionManagement>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>de.umr.event</groupId>
+				<artifactId>event-data-model</artifactId>
+				<version>${eventcommons.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.event</groupId>
+				<artifactId>event-expressions</artifactId>
+				<version>${eventcommons.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-expressions</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-api</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-addons</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2.provider</groupId>
+				<artifactId>jepc-default-provider</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2.bridges</groupId>
+				<artifactId>jepc-native-bridge</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>de.umr.jepc.v2</groupId>
+				<artifactId>jepc-federated-api	</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<!-- Logging -->
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-core</artifactId>
+				<version>${log4j.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-slf4j-impl</artifactId>
+				<version>${log4j.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>dk.brics.automaton</groupId>
+				<artifactId>automaton</artifactId>
+				<version>${automaton.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.kohsuke.metainf-services</groupId>
+			<artifactId>metainf-services</artifactId>
+			<version>${metainf-services.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>${junit.version}</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>${maven.compiler.version}</version>
+					<configuration>
+						<source>${jdk.version}</source>
+						<target>${jdk.version}</target>
+						<encoding>${project.build.sourceEncoding}</encoding>
+					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.codehaus.mojo</groupId>
+					<artifactId>flatten-maven-plugin</artifactId>
+					<version>${maven.flatten.version}</version>
+					<configuration>
+						<updatePomFile>true</updatePomFile>
+						<flattenMode>resolveCiFriendliesOnly</flattenMode>
+					</configuration>
+					<executions>
+						<execution>
+							<id>flatten</id>
+							<phase>process-resources</phase>
+							<goals>
+								<goal>flatten</goal>
+							</goals>
+						</execution>
+						<execution>
+							<id>flatten.clean</id>
+							<phase>clean</phase>
+							<goals>
+								<goal>clean</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+				<!--This plugin's configuration is used to store Eclipse m2e settings 
+					only. It has no influence on the Maven build itself. -->
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>
+											org.codehaus.mojo
+										</groupId>
+										<artifactId>
+											flatten-maven-plugin
+										</artifactId>
+										<versionRange>
+											[1.1.0,)
+										</versionRange>
+										<goals>
+											<goal>flatten</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action>
+										<ignore></ignore>
+									</action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>flatten-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
